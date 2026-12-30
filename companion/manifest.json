@@ -1,9 +1,11 @@
 {
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
 	"id": "magicsoft-recorder",
 	"name": "magicsoft-recorder",
 	"shortname": "MagicSoft Recorder",
 	"description": "Control MagicSoft Recorder via its HTTP/REST protocol, with recording status feedback",
-	"version": "2.0.0",
+	"version": "0.0.0",
 	"license": "MIT",
 	"repository": "git+https://github.com/bitfocus/companion-module-magicsoft-recorder.git",
 	"bugs": "https://github.com/bitfocus/companion-module-magicsoft-recorder/issues",
@@ -15,10 +17,10 @@
 	],
 	"legacyIds": [],
 	"runtime": {
-		"type": "node22",
+		"type": "node26",
 		"api": "nodejs-ipc",
-		"apiVersion": "1.11.3",
-		"entrypoint": "../main.js"
+		"apiVersion": "0.0.0",
+		"entrypoint": "../src/main.js"
 	},
 	"manufacturer": "MagicSoft",
 	"products": ["Recorder"],

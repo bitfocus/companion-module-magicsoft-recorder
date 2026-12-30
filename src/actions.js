@@ -10,6 +10,8 @@ export function getActions(self) {
 		label: 'Channel',
 		default: '0',
 		choices: channelChoices,
+		// Existing buttons can use a channel above the configured count
+		allowInvalidValues: true,
 	}
 
 	return {
@@ -26,7 +28,7 @@ export function getActions(self) {
 				},
 			],
 			callback: async (action) => {
-				const recname = await self.parseVariablesInString(action.options.recname || '')
+				const recname = action.options.recname || ''
 				await self.sendCommand('recording/rec', { channel: action.options.ch, recname })
 			},
 		},
@@ -72,7 +74,7 @@ export function getActions(self) {
 				if (isRecording) {
 					await self.sendCommand('recording/stop', { channel: ch })
 				} else {
-					const recname = await self.parseVariablesInString(action.options.recname || '')
+					const recname = action.options.recname || ''
 					await self.sendCommand('recording/rec', { channel: ch, recname })
 				}
 			},
@@ -133,6 +135,8 @@ export function getActions(self) {
 					label: 'Video Mode',
 					default: '-1',
 					choices: CHOICES_VIDEO_MODE,
+					// The presets of 1.x saved the label instead of the id
+					allowInvalidValues: true,
 				},
 				{
 					type: 'number',

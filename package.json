@@ -2,14 +2,12 @@
 	"name": "magicsoft-recorder",
 	"version": "2.0.0",
 	"type": "module",
-	"main": "main.js",
+	"main": "src/main.js",
 	"engines": {
-		"node": ">=22"
+		"node": "^26",
+		"yarn": "^4"
 	},
 	"scripts": {
-		"dev": "companion-module-build --watch",
-		"build": "companion-module-build",
-		"lint": "eslint .",
 		"format": "prettier -w .",
 		"package": "companion-module-build"
 	},
@@ -24,9 +22,12 @@
 	},
 	"homepage": "https://github.com/bitfocus/companion-module-magicsoft-recorder#readme",
 	"dependencies": {
-		"@companion-module/base": "^1.11.0"
+		"@companion-module/base": "~2.2.2"
 	},
 	"devDependencies": {
-		"@companion-module/tools": "^2.1.0"
-	}
+		"@companion-module/tools": "^3.2.2",
+		"prettier": "^3.9.9"
+	},
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"packageManager": "yarn@4.18.1"
 }

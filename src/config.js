@@ -1,5 +1,3 @@
-import { Regex } from '@companion-module/base'
-
 export function getConfigFields() {
 	return [
 		{
@@ -17,15 +15,16 @@ export function getConfigFields() {
 			id: 'host',
 			label: 'Target IP / Host',
 			width: 6,
-			regex: Regex.IP,
+			minLength: 1,
 		},
 		{
-			type: 'textinput',
+			type: 'number',
 			id: 'port',
 			label: 'HTTP Port',
 			width: 3,
-			default: '8045',
-			regex: Regex.PORT,
+			default: 8045,
+			min: 1,
+			max: 65535,
 		},
 		{
 			type: 'number',
@@ -53,7 +52,7 @@ export function getConfigFields() {
 			default: 1000,
 			min: 250,
 			max: 60000,
-			isVisible: (config) => !!config.polling,
+			isVisibleExpression: '$(options:polling)',
 		},
 	]
 }

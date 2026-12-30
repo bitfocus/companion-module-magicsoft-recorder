@@ -3,21 +3,19 @@ import { formatSeconds, VIDEO_MODE_LABELS, getChannelChoices } from './constants
 // Build the list of variable definitions for the configured channels.
 export function getVariableDefinitions(self) {
 	const channels = getChannelChoices(self.config.channels || 4)
-	const defs = [{ variableId: 'recording_count', name: 'Number of channels currently recording' }]
+	const defs = { recording_count: { name: 'Number of channels currently recording' } }
 
 	for (const ch of channels) {
 		const n = Number(ch.id) + 1
-		defs.push(
-			{ variableId: `ch${n}_name`, name: `CH ${n}: Recording name` },
-			{ variableId: `ch${n}_recording`, name: `CH ${n}: Recording (true/false)` },
-			{ variableId: `ch${n}_status`, name: `CH ${n}: Status text` },
-			{ variableId: `ch${n}_enabled`, name: `CH ${n}: Enabled (true/false)` },
-			{ variableId: `ch${n}_remote`, name: `CH ${n}: Remote controlled (true/false)` },
-			{ variableId: `ch${n}_video_mode`, name: `CH ${n}: Video mode` },
-			{ variableId: `ch${n}_time_elapsed`, name: `CH ${n}: Time elapsed (HH:MM:SS)` },
-			{ variableId: `ch${n}_time_remaining`, name: `CH ${n}: Time remaining (HH:MM:SS)` },
-			{ variableId: `ch${n}_marks`, name: `CH ${n}: Marks count` },
-		)
+		defs[`ch${n}_name`] = { name: `CH ${n}: Recording name` }
+		defs[`ch${n}_recording`] = { name: `CH ${n}: Recording (true/false)` }
+		defs[`ch${n}_status`] = { name: `CH ${n}: Status text` }
+		defs[`ch${n}_enabled`] = { name: `CH ${n}: Enabled (true/false)` }
+		defs[`ch${n}_remote`] = { name: `CH ${n}: Remote controlled (true/false)` }
+		defs[`ch${n}_video_mode`] = { name: `CH ${n}: Video mode` }
+		defs[`ch${n}_time_elapsed`] = { name: `CH ${n}: Time elapsed (HH:MM:SS)` }
+		defs[`ch${n}_time_remaining`] = { name: `CH ${n}: Time remaining (HH:MM:SS)` }
+		defs[`ch${n}_marks`] = { name: `CH ${n}: Marks count` }
 	}
 
 	return defs

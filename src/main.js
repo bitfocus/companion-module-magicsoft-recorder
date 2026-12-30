@@ -1,12 +1,15 @@
-import { InstanceBase, InstanceStatus, runEntrypoint } from '@companion-module/base'
-import { getConfigFields } from './src/config.js'
-import { getActions } from './src/actions.js'
-import { getFeedbacks } from './src/feedbacks.js'
-import { getPresets } from './src/presets.js'
-import { getVariableDefinitions, updateVariableValues } from './src/variables.js'
-import { pollStatus, sendCommand, startPolling, stopPolling } from './src/api.js'
+import { InstanceBase, InstanceStatus } from '@companion-module/base'
+import { getConfigFields } from './config.js'
+import { getActions } from './actions.js'
+import { getFeedbacks } from './feedbacks.js'
+import { getPresets } from './presets.js'
+import { getVariableDefinitions, updateVariableValues } from './variables.js'
+import { pollStatus, sendCommand, startPolling, stopPolling } from './api.js'
+import { UpgradeScripts } from './upgrades.js'
 
-class MagicSoftRecorderInstance extends InstanceBase {
+export { UpgradeScripts }
+
+export default class MagicSoftRecorderInstance extends InstanceBase {
 	constructor(internal) {
 		super(internal)
 		// Latest polled status, indexed by channel number.
@@ -78,7 +81,8 @@ class MagicSoftRecorderInstance extends InstanceBase {
 	}
 
 	updatePresets() {
-		this.setPresetDefinitions(getPresets(this))
+		const { structure, presets } = getPresets(this)
+		this.setPresetDefinitions(structure, presets)
 	}
 
 	updateVariableDefinitions() {
@@ -89,5 +93,3 @@ class MagicSoftRecorderInstance extends InstanceBase {
 		updateVariableValues(this)
 	}
 }
-
-runEntrypoint(MagicSoftRecorderInstance, [])

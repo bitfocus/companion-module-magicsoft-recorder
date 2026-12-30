@@ -1,7 +1,6 @@
 node_modules/
-pkg/
-*.tgz
-.DS_Store
-
-# Local-only reference (removed from upstream in 2019, recoverable from git history)
-docs/REST-protocol-for-Recording.pdf
+package-lock.json
+/pkg
+/*.tgz
+DEBUG-*
+/.yarn
