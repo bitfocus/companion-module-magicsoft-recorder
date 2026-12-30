@@ -1,28 +1,33 @@
 {
 	"name": "magicsoft-recorder",
-	"version": "1.0.1",
-	"api_version": "1.0.0",
-	"description": "MagicSoft Recorder",
-	"keywords": [
-		"Video",
-		"Audio",
-		"Recording"
-	],
-	"manufacturer": "MagicSoft",
-	"product": "Recorder",
-	"shortname": "MagicSoft Recorder",
-	"homepage": "https://github.com/bitfocus/companion-module-magicsoft-recorder#readme",
-	"main": "index.js",
-	"scripts": {
-		"test": "echo \"Error: no test specified\" && exit 1"
+	"version": "2.0.0",
+	"type": "module",
+	"main": "src/main.js",
+	"engines": {
+		"node": "^26",
+		"yarn": "^4"
 	},
+	"scripts": {
+		"format": "prettier -w .",
+		"package": "companion-module-build"
+	},
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/bitfocus/companion-module-magicsoft-recorder.git"
 	},
 	"author": "Andreas H. Thomsen <mc-hauge@hotmail.com>",
-	"license": "MIT",
 	"bugs": {
 		"url": "https://github.com/bitfocus/companion-module-magicsoft-recorder/issues"
-	}
+	},
+	"homepage": "https://github.com/bitfocus/companion-module-magicsoft-recorder#readme",
+	"dependencies": {
+		"@companion-module/base": "~2.2.2"
+	},
+	"devDependencies": {
+		"@companion-module/tools": "^3.2.2",
+		"prettier": "^3.9.9"
+	},
+	"prettier": "@companion-module/tools/.prettierrc.json",
+	"packageManager": "yarn@4.18.1"
 }
