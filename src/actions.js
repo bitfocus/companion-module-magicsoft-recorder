@@ -45,7 +45,7 @@ export function getActions(self) {
 			name: 'Recording: Toggle (Start/Stop)',
 			description:
 				'Starts recording if the channel is idle, stops it if it is already recording. ' +
-				'Uses the live channel status to decide.',
+				'Asks the Recorder for the channel status first, and does nothing if it does not answer.',
 			options: [
 				channelOption,
 				{
@@ -58,20 +58,14 @@ export function getActions(self) {
 			],
 			callback: async (action) => {
 				const ch = action.options.ch
-				// Prefer the freshly polled cache; fall back to a live query so
-				// toggling works even when polling is disabled.
-				let isRecording
-				const cached = self.channelStatus?.[Number(ch)]
-				// The API reports recording as 1/0; use the polled cache when
-				// present, otherwise query live so toggling works without polling.
-				if (cached && cached.recording !== undefined) {
-					isRecording = !!cached.recording
-				} else {
-					const live = await getChannelStatus(self, ch)
-					isRecording = !!(live && live.recording)
+				// Always ask: the polled status can be out of date
+				const status = await getChannelStatus(self, ch)
+				if (status?.recording === undefined) {
+					self.log('error', `Toggle skipped: could not read the status of CH ${Number(ch) + 1}`)
+					return
 				}
 
-				if (isRecording) {
+				if (status.recording) {
 					await self.sendCommand('recording/stop', { channel: ch })
 				} else {
 					const recname = action.options.recname || ''
@@ -135,8 +129,6 @@ export function getActions(self) {
 					label: 'Video Mode',
 					default: '-1',
 					choices: CHOICES_VIDEO_MODE,
-					// The presets of 1.x saved the label instead of the id
-					allowInvalidValues: true,
 				},
 				{
 					type: 'number',

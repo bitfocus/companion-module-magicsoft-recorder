@@ -7,7 +7,7 @@ export function getConfigFields() {
 			label: 'Information',
 			value:
 				'This module controls MagicSoft Recorder over its HTTP/REST protocol. ' +
-				'Enable status polling to get live recording feedback, toggle actions and variables. ' +
+				'Enable status polling to get live recording feedback and variables. ' +
 				'The Web port defaults to 8045 (see Recorder → Settings → Web).',
 		},
 		{
@@ -42,7 +42,7 @@ export function getConfigFields() {
 			label: 'Enable Status Polling',
 			width: 4,
 			default: true,
-			tooltip: 'Required for recording feedback, toggle buttons and status variables.',
+			tooltip: 'Required for recording feedback and status variables.',
 		},
 		{
 			type: 'number',

@@ -23,6 +23,10 @@ Requires Companion 5.1 or later. Existing buttons keep working.
 
 - Moved to the current Companion module API.
 
+### Fixed
+
+- Buttons made from the Recording Preset presets now send the right video mode. Existing buttons are updated by themselves.
+
 ### Removed
 
 - The Recording Preset presets. The action is still there, and existing buttons are kept.
